@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Endless Runner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    #ui {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      color: white;
+    }
+
+    .screen {
+      pointer-events: auto;
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .screen h1,
+    .screen h2 {
+      margin: 0;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #f1c40f;
+      color: #000;
+    }
+
+    button:hover {
+      background: #f39c12;
+    }
+
+    #hud {
+      pointer-events: none;
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      gap: 20px;
+      font-size: 16px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- UI LAYER -->
+  <div id="ui">
+
+    <!-- START SCREEN -->
+    <div id="startScreen" class="screen">
+      <h1>Endless Runner</h1>
+      <p>Dodge obstacles, collect coins, run as far as you can.</p>
+      <button id="startBtn">Start Run</button>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <span>Distance: <strong id="score">0</strong></span>
+      <span>Coins: <strong id="coins">0</strong></span>
+      <span>Power-up: <strong id="powerUp">None</strong></span>
+    </div>
+
+    <!-- GAME OVER SCREEN -->
+    <div id="gameOverScreen" class="screen hidden">
+      <h2>Run Finished</h2>
+      <p>Distance: <strong id="finalScore">0</strong></p>
+      <p>Coins Collected: <strong id="finalCoins">0</strong></p>
+      <button id="restartBtn">Run Again</button>
+    </div>
+
+  </div>
+
+  <!-- GAME SCRIPT -->
+  
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
